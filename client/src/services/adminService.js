@@ -1,0 +1,18 @@
+import api from './api';
+import { clean } from './complaintService';
+export const dashboard = () => api.get('/admin/dashboard').then((r) => r.data.data);
+export const overview = () => api.get('/admin/reports/overview').then((r) => r.data.data);
+export const complaints = (params) => api.get('/admin/complaints', { params: clean(params) }).then((r) => r.data.data);
+export const setStatus = (id, body) => api.patch(`/admin/complaints/${id}/status`, body);
+export const setPriority = (id, body) => api.patch(`/admin/complaints/${id}/priority`, body);
+export const assign = (id, body) => api.patch(`/admin/complaints/${id}/assign`, body);
+export const staff = () => api.get('/admin/staff').then((r) => r.data.data.staff);
+export const users = (params) => api.get('/admin/users', { params: clean(params) }).then((r) => r.data.data);
+export const user = (id) => api.get(`/admin/users/${id}`).then((r) => r.data.data);
+export const setUserActive = (id, isActive) => api.patch(`/admin/users/${id}/status`, { isActive });
+export const setUserRole = (id, role) => api.patch(`/admin/users/${id}/role`, { role });
+export const categories = () => api.get('/categories', { params: { all: true, withCounts: true } }).then((r) => r.data.data.categories);
+export const createCategory = (b) => api.post('/admin/categories', b);
+export const updateCategory = (id, b) => api.patch(`/admin/categories/${id}`, b);
+export const setCategoryActive = (id, isActive) => api.patch(`/admin/categories/${id}/status`, { isActive });
+export const exportCsv = (params) => api.get('/admin/reports/export', { params: clean(params), responseType: 'blob' }).then((r) => r.data);

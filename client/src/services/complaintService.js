@@ -1,0 +1,10 @@
+import api from './api';
+const clean = (p = {}) => Object.fromEntries(Object.entries(p).filter(([, v]) => v !== '' && v != null));
+export const create = (formData) => api.post('/complaints', formData).then((r) => r.data.data.complaint);
+export const mine = (params) => api.get('/complaints/my', { params: clean(params) }).then((r) => r.data.data);
+export const summary = () => api.get('/complaints/my/summary').then((r) => r.data.data);
+export const get = (id) => api.get(`/complaints/${id}`).then((r) => r.data.data);
+export const comment = (id, body) => api.post(`/complaints/${id}/comments`, body).then((r) => r.data.data.comment);
+export const reopen = (id, reason) => api.post(`/complaints/${id}/reopen`, { reason });
+export const categories = () => api.get('/categories').then((r) => r.data.data.categories);
+export { clean };

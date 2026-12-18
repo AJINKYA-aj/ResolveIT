@@ -1,0 +1,26 @@
+const r = require('express').Router();
+const a = require('../controllers/adminController');
+const cat = require('../controllers/categoryController');
+const rep = require('../controllers/reportController');
+const { protect } = require('../middleware/authMiddleware');
+const { authorize } = require('../middleware/roleMiddleware');
+const validate = require('../middleware/validateMiddleware');
+const v = require('../validators/complaintValidator');
+
+r.use(protect, authorize('admin'));
+r.get('/dashboard', a.dashboard);
+r.get('/complaints', a.listComplaints);
+r.patch('/complaints/:id/status', validate(v.statusSchema), a.changeStatus);
+r.patch('/complaints/:id/priority', validate(v.prioritySchema), a.changePriority);
+r.patch('/complaints/:id/assign', validate(v.assignSchema), a.assign);
+r.get('/staff', a.staff);
+r.get('/users', a.listUsers);
+r.get('/users/:id', a.getUser);
+r.patch('/users/:id/status', validate(v.activeSchema), a.setUserStatus);
+r.patch('/users/:id/role', validate(v.roleSchema), a.setUserRole);
+r.post('/categories', validate(v.categorySchema), cat.create);
+r.patch('/categories/:id', validate(v.categorySchema), cat.update);
+r.patch('/categories/:id/status', validate(v.activeSchema), cat.setStatus);
+r.get('/reports/overview', rep.overview);
+r.get('/reports/export', rep.exportCsv);
+module.exports = r;
